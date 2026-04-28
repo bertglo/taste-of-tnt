@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste of T&T | Redefining Caribbean Excellence</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --trini-red: #da291c;
+            --trini-green: #007a33;
+            --trini-black: #0b0b0b;
+            --trini-dark-grey: #1a1a1a;
+            --trini-white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--trini-black);
+            color: var(--trini-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(11, 11, 11, 0.95);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--trini-red);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--trini-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--trini-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--trini-white);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--trini-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--trini-green);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--trini-red);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--trini-green);
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            background: var(--trini-dark-grey);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--trini-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--trini-red);
+        }
+
+        /* Menu Section */
+        .section-header {
+            text-align: center;
+            padding: 5rem 10% 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-header div {
+            width: 100px;
+            height: 4px;
+            background: var(--trini-red);
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            padding: 2rem 10% 5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background: var(--trini-dark-grey);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--trini-green);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+
+        .menu-info {
+            padding: 2rem;
+        }
+
+        .menu-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            color: var(--trini-red);
+        }
+
+        .menu-info p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-tag {
+            background: var(--trini-green);
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 10%;
+            background: var(--trini-black);
+        }
+
+        .contact-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--trini-dark-grey);
+            padding: 4rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #222;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--trini-red);
+            background: #2a2a2a;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--trini-red);
+            border: none;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--trini-green);
+        }
+
+        /* Footer */
+        footer {
+            padding: 5rem 10% 2rem;
+            background: #050505;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--trini-white);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--trini-red);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .copyright {
+            opacity: 0.5;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .contact-wrapper { padding: 2rem; }
+            .menu-grid { padding: 2rem 5% 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Taste <span>of T&T</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>Authentic <span>Trinidadian</span><br>Flavor.</h1>
+        <p>From the heart of the Caribbean directly to your table. Experience spices that dance and colors that sing.</p>
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+    </header>
+
+    <section class="features" id="features">
+        <div class="feature-card">
+            <i class="fas fa-leaf"></i>
+            <h3>Fresh Food</h3>
+            <p>Locally sourced ingredients and chadon beni picked fresh daily.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Fast Delivery</h3>
+            <p>Your island favorites delivered hot and fast to your doorstep.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-tags"></i>
+            <h3>Great Prices</h3>
+            <p>Authentic quality at prices that make every day a celebration.</p>
+        </div>
+    </section>
+
+    <div class="section-header" id="menu">
+        <h2>Our Signature Menu</h2>
+        <div></div>
+    </div>
+
+    <section class="menu-grid">
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Doubles <span class="price-tag">$15 TT</span></h4>
+                <p>The street food king. Two soft baras filled with curried channa, topped with tamarind and mango chutney.</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Buss-Up-Shot <span class="price-tag">$45 TT</span></h4>
+                <p>Silky Paratha Roti served with rich curry chicken, spiced aloo, and channa.</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Bake and Shark <span class="price-tag">$55 TT</span></h4>
+                <p>Maracas Beach style. Crispy fried shark in a golden bake with pineapple and garlic sauce.</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Curried Crab & Dumpling <span class="price-tag">$75 TT</span></h4>
+                <p>Tobago's finest blue crab simmered in coconut curry sauce with flat flour dumplings.</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Pelau <span class="price-tag">$40 TT</span></h4>
+                <p>The soul of Trini cooking. One-pot rice with pigeon peas, caramelized chicken, and coconut milk.</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Trini Sunday Special <span class="price-tag">$35 TT</span></h4>
+                <p>Creamy dasheen leaf Callaloo served with cheesy baked Macaroni Pie and stewed beans.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-wrapper">
+            <div class="section-header" style="padding-top: 0;">
+                <h2 style="font-size: 2.5rem;">Reserve a Table</h2>
+                <div style="margin-bottom: 2rem;"></div>
+            </div>
+            <form action="#">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Special Requests</label>
+                    <textarea rows="4" placeholder="Birthday, anniversary, or dietary requirements..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Book Now</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Taste <span>of T&T</span></div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p>123 Independence Square, Port of Spain, Trinidad</p>
+        <p class="copyright">&copy; 2026 Taste of T&T Restaurant. Crafted with island pride.</p>
+    </footer>
+
+</body>
+</html>
